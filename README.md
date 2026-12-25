@@ -147,6 +147,8 @@ flowchart LR
 | API (14 tests, every body validated against the published OpenAPI 3.1) | authz matrix (none / unknown / viewer / operator), tenant escape (another tenant 404s on ids and prefixes and sees no evidence or cohort; RLS blocks a WHERE-less query and a cross-tenant insert), the cohort table's columns, the workflow persisted with 8 Appendix C rows in order, every claim's evidence resolving to a stored item, idempotent replay and 409, chaos through the API, free-text question fallback, critic re-run, review gated on contradicted claims, audit chain valid, structured 503, trace propagation, 429 headers, WebSocket progress |
 | Playwright (11 journeys) | the section 17 walk with deep-link restore; a free-text question; reduced motion; keyboard only; a phone-width screen on the 2D diagram; 429 storm; critic outage and recovery; evidence-store outage and recovery; GPU context loss and recovery; 50,000-node stress scene; visual baselines of four states (helix hero, graph in 2024, graph in 2026, agent map) |
 
+The visual baselines are macOS renders, so `tests/e2e/visual.spec.ts` runs on macOS only and skips on Linux CI, where other system fonts and software WebGL change a few percent of the pixels.
+
 ## Performance and observability
 
 - **Browser, real GPU** (Chrome on Apple silicon, headless with Metal, during the recording): 60 FPS, p95 frame 17.3 ms, 30 draw

@@ -6,6 +6,7 @@ import { done, ready, state } from "./helpers.ts";
 test.use({ reducedMotion: "reduce" }); // states land instantly and the helix does not spin, so each screenshot is of a settled state
 
 test("helix hero, graph before and after the verdict, agent map", async ({ page }) => {
+  test.skip(process.platform !== "darwin", "Baselines are macOS renders: Linux CI substitutes other system fonts and draws WebGL with software GL, so a few percent of the pixels differ. Run this spec locally on macOS.");
   await ready(page);
   await page.waitForTimeout(1200);
   await expect(page.locator(".globe-wrap")).toHaveScreenshot("helix-hero.png", { mask: [page.locator(".chapter")] });
